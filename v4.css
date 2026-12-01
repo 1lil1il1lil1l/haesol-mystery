@@ -1,0 +1,22 @@
+.first-cover{width:100%;padding-inline:clamp(18px,5.5vw,110px)}
+.first-cover h1{font-size:clamp(1.6rem,9vw,7rem);line-height:1.08}
+.first-cover h1 span,.first-cover h1 em{display:block;white-space:nowrap}
+.first-cover p{font-size:clamp(.82rem,2.05vw,1.23rem)}
+.hall-cast{position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none}
+.hall-cast .spot.physical.person{pointer-events:auto;bottom:9%;height:clamp(140px,52svh,460px);width:clamp(106px,24%,280px);z-index:1}
+.hall-cast .spot.physical.person[data-go^="inspect:hyeryeong:"]{left:22%}
+.hall-cast .spot.physical.person[data-go^="inspect:yeonjun:"]{left:49%}
+.hall-cast .spot.physical.person[data-go^="inspect:hana:"]{left:76%}
+.investigate .foot{z-index:3}
+.investigate:has(.field[data-room=studio] [data-go^="inspect:right:"]) .foot{pointer-events:none}
+.investigate:has(.field[data-room=studio] [data-go^="inspect:right:"]) .foot button{pointer-events:auto}
+.clue-help{padding:12px 15px;margin:0 0 16px;background:#222937;border:1px solid var(--edge);border-radius:4px}
+.clue-help ul{list-style:none;padding:0;margin:.4rem 0 0}
+.clue-help li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;border-top:1px solid #ecca8c34;padding:8px 0;align-items:center}
+.clue-help li span{grid-row:2;font-size:.83rem;color:var(--muted)}
+.clue-help li .btn{grid-column:2;grid-row:1/3;font-size:.79rem}
+.clue-route{position:relative;z-index:4;display:flex;gap:12px;align-items:center;align-self:flex-start;margin:8px clamp(10px,3vw,48px);padding:8px 12px;background:#101728ed;border:1px solid var(--edge);max-width:calc(100% - 20px)}
+.spot.guide-target{outline:2px solid #ffe097;outline-offset:3px;background:#fabb2b2e}
+.investigate .spot.guide-target b{display:block;visibility:visible}
+@media(max-width:560px){.first-cover{padding-inline:16px}.first-cover h1{font-size:clamp(1.5rem,10.4vw,3.7rem)}.hall-cast .spot.physical.person{bottom:18%;height:38svh;width:30%}.clue-route{font-size:.76rem;gap:5px}.clue-route .btn{font-size:.76rem;padding:4px}}
+

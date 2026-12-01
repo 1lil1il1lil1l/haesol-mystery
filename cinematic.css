@@ -1,0 +1,51 @@
+/* Film and physical investigation */
+.movie{overflow:hidden;background:#121926}
+.cine-back,.cine-bg{position:absolute;inset:0;background-position:center;background-size:cover;z-index:-2}
+.cine-bg{z-index:-1;transition:filter .95s ease,transform 1.5s ease}
+.cine-bg.reveal{animation:scene-arrival .75s ease-out both}
+.movie.after-dark .cine-bg{filter:brightness(.28) saturate(.7);transform:scale(1.035)}
+.movie:after{z-index:0;pointer-events:none;background:linear-gradient(180deg,#090e1b50,transparent 33%,#090e1b26 57%,#090e1ab9 100%)}
+.filmtools,.subtitle{position:relative;z-index:3}
+.actors{position:absolute;inset:6% 4% 0;z-index:1;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
+.actors .sprite{position:absolute;bottom:2%;height:min(87%,780px);width:min(58%,590px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 17px #050914b5)}
+.actors .listening{left:9%;opacity:.79;filter:brightness(.61) drop-shadow(0 8px 17px #050914b5);transform:translateX(-5%) scale(.92);transform-origin:bottom center}
+.actors .talking{right:5%;animation:enter-sprite .28s ease-out both}
+.actors .talking:only-child{right:16%}
+.movie .subtitle{min-height:9rem;border-radius:6px;box-shadow:0 13px 36px #080d1bc4}
+.movie .subtitle.time-card{margin:auto;min-height:0;max-width:570px;text-align:center;background:#111827d9}
+.film-tag{font-weight:850;color:#ffda8c;font-size:clamp(1rem,3vw,2.2rem);letter-spacing:.07em}
+.investigate{overflow:hidden}
+.world .field{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100vw,150svh);height:max(100svh,66.6667vw);background:var(--scene) center/100% 100% no-repeat;z-index:0}
+.world .field[data-room=class]{width:max(100vw,133.3333svh);height:max(100svh,75vw)}
+.investigate:after{z-index:1;background:linear-gradient(180deg,#0a101ad0 0,transparent 28%,transparent 72%,#0a101aef 100%)}
+.investigate .objective{z-index:2}
+.spot.physical{display:block;min-width:44px;min-height:44px;width:clamp(53px,10%,148px);height:clamp(44px,12%,125px);padding:0;outline-offset:2px;text-shadow:none}
+.spot.physical img{display:block;width:100%;height:100%;object-fit:contain;filter:brightness(.88) saturate(.86) drop-shadow(0 6px 8px #05080bc4);pointer-events:none}
+.spot.physical:hover img,.spot.physical:focus-visible img{filter:brightness(1.08) drop-shadow(0 5px 8px #05080bc4)}
+.spot.physical.person{width:clamp(60px,15%,220px);height:clamp(125px,34%,410px)}
+.spot.physical.person img{object-position:center bottom}
+.spot.physical.case-hit{width:38%;height:28%}
+.spot.physical b{position:absolute;top:104%;left:50%;transform:translateX(-50%);display:none;text-shadow:0 1px 4px #000}
+.investigate:not(.markers) .spot.physical b{display:none}
+.investigate .spot.physical:focus-visible b,.investigate.markers .spot.physical b{display:block;visibility:visible}
+.investigate.markers .spot.physical{outline:1px dashed #ffe09a;outline-offset:2px;border-radius:6px}
+.spot.physical[data-go^="inspect:left"] img,.spot.physical[data-go^="inspect:right"] img{transform:scale(.72) rotate(-13deg)}
+.spot.physical[data-go^="inspect:recorder"],.spot.physical[data-go^="inspect:schedule"],.spot.physical[data-go^="inspect:list"]{height:9%}
+@media(max-aspect-ratio: 4/3){
+ .world .field{width:100vw;height:66.6667vw;min-height:290px}
+ .world .field[data-room=class]{width:100vw;height:75vw}
+ .investigate{background-size:cover}.investigate:before{content:"";position:absolute;inset:0;backdrop-filter:blur(13px) brightness(.55);z-index:-1}
+}
+@media(max-width:730px){
+ .actors .sprite{height:72%;width:68%;bottom:10%}
+ .actors .listening{left:-7%}.actors .talking{right:-4%}.actors .talking:only-child{right:12%}
+ .movie .subtitle{min-height:8rem}.filmtools{padding:9px}
+ .world .field{top:49%}.spot.physical.person{height:46%;min-height:90px}
+}
+@keyframes scene-arrival{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@keyframes enter-sprite{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.cine-bg,.actors .talking{animation:none!important;transition:none!important}}
+.field[data-room=stage] .spot[data-go^="inspect:schedule:"]{width:15%}
+.field[data-room=stage] .spot[data-go^="inspect:recorder:"]{width:7%}
+.field[data-room=stage] .spot[data-go^="inspect:list:"]{width:11%}
+

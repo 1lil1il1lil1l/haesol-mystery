@@ -1,0 +1,21 @@
+/* The click bounds share the illustration coordinates. */
+.spot.physical:not(.person){width:var(--w);height:var(--h);padding:0}
+.world .field[data-room=class]{width:max(100vw,150svh);height:max(100svh,66.6667vw)}
+.spot.physical.person{height:clamp(180px,48%,520px);transform:translate(-50%,0);top:auto;bottom:-4%}
+.spot.physical.person b{top:18%}
+.spot.physical.person[data-go^="inspect:teacher:"]{bottom:6%;height:33%;left:90%}
+.spot.physical.person[data-go^="inspect:hyeryeong:"]{left:29%}
+.spot.physical.person[data-go^="inspect:yeonjun:"]{left:49%}
+.spot.physical.person[data-go^="inspect:hana:"]{left:69%}
+.cctv-lanes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cctv-lanes section{min-width:0}
+.cctv-options{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.frame-pick{padding:4px;color:var(--ink);background:#171e2c;border:2px solid var(--edge);border-radius:4px;width:100%;text-align:left}
+.frame-pick:hover,.frame-pick.selected{border-color:var(--accent);background:#3b3b34}
+.frame-pick .clue-img{aspect-ratio:3/2;object-fit:cover}
+.frame-pick span{display:block;padding:6px 3px;font-size:.8rem}
+.cctv-match{margin:14px 0 4px;border-left:3px solid #aed4ac;padding:10px 13px;background:#263c39;color:#e1f4dc}
+.cctv-match p{margin:.35em 0 0}
+@media(max-aspect-ratio:4/3){.world .field[data-room=class]{width:100vw;height:66.6667vw}}
+@media(max-width:600px){.cctv-lanes{grid-template-columns:1fr;gap:8px}.spot.physical.person{height:58%;min-height:105px;bottom:-2%}.spot.physical.person[data-go^="inspect:teacher:"]{height:38%;min-height:90px}}
+
